@@ -363,7 +363,7 @@ func probeBestHandshake(parent context.Context, host, port, ip, network string, 
 	return state, state.PeerCertificates, nil
 }
 
-func probeNoSNI(parent context.Context, host, port, ip, network string, timeout time.Duration, result *model.EndpointResult, dialer ContextDialer) {
+func probeNoSNI(parent context.Context, _, port, ip, network string, timeout time.Duration, result *model.EndpointResult, dialer ContextDialer) {
 	_ = parent
 	addr := net.JoinHostPort(ip, port)
 	rawConn, err := dialTCP(dialer, timeout, network, addr)
@@ -600,7 +600,7 @@ func parseOCSPStatus(raw []byte, chain []*x509.Certificate) (string, error) {
 
 // tcpDialFailureFromScannerRouting matches errors where the scanner OS/network has no path
 // (e.g. no IPv6 on the client) rather than the server refusing the connection.
-func tcpDialFailureFromScannerRouting(network string, err error) bool {
+func tcpDialFailureFromScannerRouting(_ string, err error) bool {
 	msg := strings.ToLower(err.Error())
 	return strings.Contains(msg, "no route to host") ||
 		strings.Contains(msg, "network is unreachable") ||

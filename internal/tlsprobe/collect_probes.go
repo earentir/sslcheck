@@ -118,7 +118,7 @@ func collectFallbackSCSVAccepted(parent context.Context, host, port, ip, network
 	return conn.Handshake() == nil
 }
 
-func collectNoSNI(parent context.Context, host, port, ip, network string, timeout time.Duration, dialer ContextDialer) (tlsErr string, ok bool, cn string, sans []string) {
+func collectNoSNI(parent context.Context, _, port, ip, network string, timeout time.Duration, dialer ContextDialer) (tlsErr string, ok bool, cn string, sans []string) {
 	_ = parent
 	addr := net.JoinHostPort(ip, port)
 	rawConn, err := dialTCP(dialer, timeout, network, addr)
@@ -143,7 +143,7 @@ func collectNoSNI(parent context.Context, host, port, ip, network string, timeou
 	return "", true, cn, sans
 }
 
-func fillCaptureHandshakeFields(cap *model.EndpointCapture, host, ip string, bestState tls.ConnectionState, rawChain []*x509.Certificate, timeout time.Duration, opts Options) {
+func fillCaptureHandshakeFields(cap *model.EndpointCapture, host, _ string, bestState tls.ConnectionState, rawChain []*x509.Certificate, timeout time.Duration, opts Options) {
 	cap.TLSHandshakeOK = true
 	cap.TLSVersion = util.TLSVersionString(bestState.Version)
 	cap.TLSVersionID = bestState.Version
