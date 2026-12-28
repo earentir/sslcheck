@@ -11,10 +11,10 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"sslcheck/internal/logx"
-	"sslcheck/internal/model"
-	"sslcheck/internal/report"
-	"sslcheck/internal/runner"
+	"github.com/earentir/sslcheck/internal/logx"
+	"github.com/earentir/sslcheck/internal/model"
+	"github.com/earentir/sslcheck/internal/report"
+	"github.com/earentir/sslcheck/internal/runner"
 )
 
 // appVersion is the release string (override: -ldflags "-X main.appVersion=1.2.3").

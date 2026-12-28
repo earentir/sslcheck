@@ -10,8 +10,8 @@ import (
 
 	"github.com/miekg/dns"
 
-	"sslcheck/internal/logx"
-	"sslcheck/internal/model"
+	"github.com/earentir/sslcheck/internal/logx"
+	"github.com/earentir/sslcheck/internal/model"
 )
 
 // caaLookupTimeout is independent of scan --timeout so CAA cannot burn the full per-step budget.

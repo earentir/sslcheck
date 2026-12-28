@@ -17,9 +17,9 @@ import (
 
 	"golang.org/x/crypto/ocsp"
 
-	"sslcheck/internal/logx"
-	"sslcheck/internal/model"
-	"sslcheck/internal/util"
+	"github.com/earentir/sslcheck/internal/logx"
+	"github.com/earentir/sslcheck/internal/model"
+	"github.com/earentir/sslcheck/internal/util"
 )
 
 // ContextDialer dials with context support. When nil, default net.Dialer is used.

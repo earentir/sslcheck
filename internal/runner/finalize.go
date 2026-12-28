@@ -1,9 +1,9 @@
 package runner
 
 import (
-	"sslcheck/internal/caa"
-	"sslcheck/internal/dnsprobe"
-	"sslcheck/internal/model"
+	"github.com/earentir/sslcheck/internal/caa"
+	"github.com/earentir/sslcheck/internal/dnsprobe"
+	"github.com/earentir/sslcheck/internal/model"
 )
 
 // finalizeReport fills report-contract fields that need TLS + DNS together.

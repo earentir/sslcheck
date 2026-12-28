@@ -5,8 +5,8 @@ import (
 	"sort"
 	"strings"
 
-	"sslcheck/internal/model"
-	"sslcheck/internal/util"
+	"github.com/earentir/sslcheck/internal/model"
+	"github.com/earentir/sslcheck/internal/util"
 )
 
 func DeriveOverall(findings []model.Finding) string {

@@ -4,7 +4,7 @@ import (
 	"reflect"
 	"testing"
 
-	"sslcheck/internal/model"
+	"github.com/earentir/sslcheck/internal/model"
 )
 
 func TestProfileByName(t *testing.T) {

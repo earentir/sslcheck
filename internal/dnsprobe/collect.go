@@ -7,8 +7,8 @@ import (
 	"strings"
 	"time"
 
-	"sslcheck/internal/logx"
-	"sslcheck/internal/model"
+	"github.com/earentir/sslcheck/internal/logx"
+	"github.com/earentir/sslcheck/internal/model"
 )
 
 // ResolveHostCollect performs DNS lookups without building findings (for agent collect).

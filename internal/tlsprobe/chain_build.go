@@ -12,7 +12,7 @@ import (
 	"strings"
 	"time"
 
-	"sslcheck/internal/util"
+	"github.com/earentir/sslcheck/internal/util"
 )
 
 // ChainBuildResult holds the resolved certificate chain and how it was obtained.
@@ -149,7 +149,7 @@ func fetchCertificate(ctx context.Context, client *http.Client, rawURL string) (
 	if err != nil {
 		return nil, err
 	}
-	req.Header.Set("User-Agent", "sslcheck/1.0")
+	req.Header.Set("User-Agent", "github.com/earentir/sslcheck/1.0")
 	resp, err := client.Do(req)
 	if err != nil {
 		return nil, err

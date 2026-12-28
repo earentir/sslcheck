@@ -7,7 +7,7 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"sslcheck/internal/model"
+	"github.com/earentir/sslcheck/internal/model"
 )
 
 func TestHandleAnalyzePOST_MinimalCapture(t *testing.T) {

@@ -6,8 +6,8 @@ import (
 	"testing"
 	"time"
 
-	"sslcheck/internal/model"
-	"sslcheck/internal/testtls"
+	"github.com/earentir/sslcheck/internal/model"
+	"github.com/earentir/sslcheck/internal/testtls"
 )
 
 func hasFindingCode(findings []model.Finding, code string) bool {

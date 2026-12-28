@@ -3,7 +3,7 @@ package report
 import (
 	"testing"
 
-	"sslcheck/internal/model"
+	"github.com/earentir/sslcheck/internal/model"
 )
 
 func TestGrade(t *testing.T) {

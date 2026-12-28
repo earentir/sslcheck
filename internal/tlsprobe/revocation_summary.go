@@ -10,7 +10,7 @@ import (
 	"strings"
 	"time"
 
-	"sslcheck/internal/model"
+	"github.com/earentir/sslcheck/internal/model"
 )
 
 var oidMustStaple = asn1.ObjectIdentifier{1, 3, 6, 1, 5, 5, 7, 1, 24}

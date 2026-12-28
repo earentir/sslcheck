@@ -7,8 +7,8 @@ import (
 
 	"golang.org/x/net/html"
 
-	"sslcheck/internal/model"
-	"sslcheck/internal/util"
+	"github.com/earentir/sslcheck/internal/model"
+	"github.com/earentir/sslcheck/internal/util"
 )
 
 var cssURLRe = regexp.MustCompile(`(?i)url\((?:[[:space:]]*['"]?)?([^'")[:space:]]+)(?:['"]?[[:space:]]*)\)`)

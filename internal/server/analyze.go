@@ -7,9 +7,9 @@ import (
 	"net/http"
 	"strings"
 
-	"sslcheck/internal/logx"
-	"sslcheck/internal/model"
-	"sslcheck/internal/runner"
+	"github.com/earentir/sslcheck/internal/logx"
+	"github.com/earentir/sslcheck/internal/model"
+	"github.com/earentir/sslcheck/internal/runner"
 )
 
 const maxAnalyzeBodyBytes = 32 << 20

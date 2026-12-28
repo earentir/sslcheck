@@ -4,12 +4,12 @@ import (
 	"fmt"
 	"time"
 
-	"sslcheck/internal/dnsprobe"
-	"sslcheck/internal/httpprobe"
-	"sslcheck/internal/logx"
-	"sslcheck/internal/model"
-	"sslcheck/internal/policy"
-	"sslcheck/internal/tlsprobe"
+	"github.com/earentir/sslcheck/internal/dnsprobe"
+	"github.com/earentir/sslcheck/internal/httpprobe"
+	"github.com/earentir/sslcheck/internal/logx"
+	"github.com/earentir/sslcheck/internal/model"
+	"github.com/earentir/sslcheck/internal/policy"
+	"github.com/earentir/sslcheck/internal/tlsprobe"
 )
 
 // Analyze builds a full report from agent-collected capture data (no target network I/O).

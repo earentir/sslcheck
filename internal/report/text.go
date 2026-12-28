@@ -7,7 +7,7 @@ import (
 
 	"golang.org/x/term"
 
-	"sslcheck/internal/model"
+	"github.com/earentir/sslcheck/internal/model"
 )
 
 // ShouldUseColor returns true if output should use ANSI colors: noColor is false,

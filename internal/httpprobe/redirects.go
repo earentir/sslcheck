@@ -9,9 +9,9 @@ import (
 	"strings"
 	"time"
 
-	"sslcheck/internal/logx"
-	"sslcheck/internal/model"
-	"sslcheck/internal/netx"
+	"github.com/earentir/sslcheck/internal/logx"
+	"github.com/earentir/sslcheck/internal/model"
+	"github.com/earentir/sslcheck/internal/netx"
 )
 
 // ProbeRedirectChain follows HTTP redirects on port 80. Resolver and ipVersion ("", "4", "6") control hostname resolution.

@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"strings"
 
-	"sslcheck/internal/model"
+	"github.com/earentir/sslcheck/internal/model"
 )
 
 // RenderPhaseTimingsTable formats phase_timings as a plain-text table for terminal output.

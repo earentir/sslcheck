@@ -7,9 +7,9 @@ import (
 	"net"
 	"time"
 
-	"sslcheck/internal/logx"
-	"sslcheck/internal/model"
-	"sslcheck/internal/util"
+	"github.com/earentir/sslcheck/internal/logx"
+	"github.com/earentir/sslcheck/internal/model"
+	"github.com/earentir/sslcheck/internal/util"
 )
 
 // ProbeEndpointCollect runs TLS/network probes and returns raw capture data (no cert analysis).

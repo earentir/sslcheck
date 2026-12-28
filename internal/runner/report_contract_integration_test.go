@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"sslcheck/internal/testtls"
+	"github.com/earentir/sslcheck/internal/testtls"
 )
 
 // TestReportContract_LocalTLS asserts stable JSON report-contract keys on a local fixture (no external network).

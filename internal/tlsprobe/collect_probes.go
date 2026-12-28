@@ -7,8 +7,8 @@ import (
 	"net"
 	"time"
 
-	"sslcheck/internal/model"
-	"sslcheck/internal/util"
+	"github.com/earentir/sslcheck/internal/model"
+	"github.com/earentir/sslcheck/internal/util"
 )
 
 func collectProtocolSupport(parent context.Context, host, port, ip, network string, timeout time.Duration, dialer ContextDialer) map[string]bool {

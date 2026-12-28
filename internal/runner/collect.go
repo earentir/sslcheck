@@ -7,12 +7,12 @@ import (
 	"sync"
 	"time"
 
-	"sslcheck/internal/dnsprobe"
-	"sslcheck/internal/httpprobe"
-	"sslcheck/internal/logx"
-	"sslcheck/internal/model"
-	"sslcheck/internal/tlsprobe"
-	"sslcheck/internal/util"
+	"github.com/earentir/sslcheck/internal/dnsprobe"
+	"github.com/earentir/sslcheck/internal/httpprobe"
+	"github.com/earentir/sslcheck/internal/logx"
+	"github.com/earentir/sslcheck/internal/model"
+	"github.com/earentir/sslcheck/internal/tlsprobe"
+	"github.com/earentir/sslcheck/internal/util"
 )
 
 // Collect runs DNS/HTTP/TLS network probes and returns capture data for server-side analysis.

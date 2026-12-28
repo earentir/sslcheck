@@ -3,7 +3,7 @@ package dnsprobe
 import (
 	"strings"
 
-	"sslcheck/internal/model"
+	"github.com/earentir/sslcheck/internal/model"
 )
 
 type IPFamilySummary struct {

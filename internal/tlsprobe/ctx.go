@@ -5,7 +5,7 @@ import (
 	"net"
 	"time"
 
-	"sslcheck/internal/netx"
+	"github.com/earentir/sslcheck/internal/netx"
 )
 
 func probeContext(timeout time.Duration) (context.Context, context.CancelFunc) {

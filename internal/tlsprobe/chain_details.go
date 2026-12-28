@@ -6,8 +6,8 @@ import (
 
 	"crypto/x509"
 
-	"sslcheck/internal/model"
-	"sslcheck/internal/util"
+	"github.com/earentir/sslcheck/internal/model"
+	"github.com/earentir/sslcheck/internal/util"
 )
 
 func buildChainCertificateDetails(chain []*x509.Certificate, peerChain []*x509.Certificate, fetchedFP map[string]bool) []model.ChainCertificateDetail {

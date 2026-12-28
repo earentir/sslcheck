@@ -7,7 +7,7 @@ import (
 	"net"
 	"time"
 
-	"sslcheck/internal/model"
+	"github.com/earentir/sslcheck/internal/model"
 )
 
 func probeWrongSNI(parent context.Context, host, port, ip, network string, timeout time.Duration, dialer ContextDialer) []model.Finding {

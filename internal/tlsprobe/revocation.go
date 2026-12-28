@@ -11,7 +11,7 @@ import (
 
 	"golang.org/x/crypto/ocsp"
 
-	"sslcheck/internal/model"
+	"github.com/earentir/sslcheck/internal/model"
 )
 
 func checkOCSPURLs(ctx context.Context, chain []*x509.Certificate, httpClient *http.Client) []model.Finding {

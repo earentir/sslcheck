@@ -1,12 +1,12 @@
-module sslcheck
+module github.com/earentir/sslcheck
 
-go 1.27.4
+go 1.27.5
 
 require (
 	github.com/miekg/dns v1.1.73
 	github.com/spf13/cobra v1.10.2
-	golang.org/x/crypto v0.59.0
-	golang.org/x/net v0.62.0
+	golang.org/x/crypto v0.60.0
+	golang.org/x/net v0.64.0
 	golang.org/x/term v0.48.0
 )
 

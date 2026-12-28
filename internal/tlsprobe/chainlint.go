@@ -4,7 +4,7 @@ import (
 	"crypto/x509"
 	"fmt"
 
-	"sslcheck/internal/model"
+	"github.com/earentir/sslcheck/internal/model"
 )
 
 // peerCertCount is how many certs the server sent in the TLS handshake (before AIA fetch).

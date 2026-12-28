@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"sslcheck/internal/model"
+	"github.com/earentir/sslcheck/internal/model"
 )
 
 func testLeaf(t *testing.T, notBefore, notAfter time.Time) *x509.Certificate {

@@ -4,7 +4,7 @@ import (
 	"net/http"
 	"strings"
 
-	"sslcheck/internal/model"
+	"github.com/earentir/sslcheck/internal/model"
 )
 
 func assessHeaders(h http.Header) []model.HeaderIssue {

@@ -6,8 +6,8 @@ import (
 	"context"
 	"time"
 
-	"sslcheck/internal/model"
-	"sslcheck/internal/runner"
+	"github.com/earentir/sslcheck/internal/model"
+	"github.com/earentir/sslcheck/internal/runner"
 )
 
 // Capture is probe output from agent-side collect (JSON-serializable).

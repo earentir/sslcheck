@@ -9,8 +9,8 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"sslcheck/internal/logx"
-	"sslcheck/internal/server"
+	"github.com/earentir/sslcheck/internal/logx"
+	"github.com/earentir/sslcheck/internal/server"
 )
 
 var apiCmd = &cobra.Command{

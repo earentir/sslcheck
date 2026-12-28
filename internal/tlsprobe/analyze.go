@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"strings"
 
-	"sslcheck/internal/model"
+	"github.com/earentir/sslcheck/internal/model"
 )
 
 // AnalyzeEndpoint turns agent-collected probe data into a full EndpointResult with findings.

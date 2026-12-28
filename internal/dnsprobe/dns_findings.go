@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"strings"
 
-	"sslcheck/internal/model"
+	"github.com/earentir/sslcheck/internal/model"
 )
 
 // DNSFindings builds DNS-phase findings from a collect result (no network I/O).

@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"sslcheck/internal/testtls"
+	"github.com/earentir/sslcheck/internal/testtls"
 )
 
 func TestCollectAnalyze_ParityWithRun(t *testing.T) {

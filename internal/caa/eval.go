@@ -4,7 +4,7 @@ import (
 	"crypto/x509"
 	"strings"
 
-	"sslcheck/internal/model"
+	"github.com/earentir/sslcheck/internal/model"
 )
 type SatisfyResult string
 

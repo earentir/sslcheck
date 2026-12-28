@@ -12,10 +12,10 @@ import (
 	"strings"
 	"time"
 
-	"sslcheck/internal/logx"
-	"sslcheck/internal/model"
-	"sslcheck/internal/netx"
-	"sslcheck/internal/tlsprobe"
+	"github.com/earentir/sslcheck/internal/logx"
+	"github.com/earentir/sslcheck/internal/model"
+	"github.com/earentir/sslcheck/internal/netx"
+	"github.com/earentir/sslcheck/internal/tlsprobe"
 )
 
 func httpRedirectDialTimeout() time.Duration { return 10 * time.Second }

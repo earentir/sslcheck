@@ -7,7 +7,7 @@ import (
 	"net"
 	"time"
 
-	"sslcheck/internal/model"
+	"github.com/earentir/sslcheck/internal/model"
 )
 
 // probeTLSFallbackSCSV checks whether the server rejects a TLS fallback client hello

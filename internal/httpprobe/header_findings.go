@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"strings"
 
-	"sslcheck/internal/model"
+	"github.com/earentir/sslcheck/internal/model"
 )
 
 // mdn returns MDN HTTP header docs (stable paths).

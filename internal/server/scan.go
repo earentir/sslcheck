@@ -8,10 +8,10 @@ import (
 	"strings"
 	"time"
 
-	"sslcheck/internal/logx"
-	"sslcheck/internal/model"
-	"sslcheck/internal/report"
-	"sslcheck/internal/runner"
+	"github.com/earentir/sslcheck/internal/logx"
+	"github.com/earentir/sslcheck/internal/model"
+	"github.com/earentir/sslcheck/internal/report"
+	"github.com/earentir/sslcheck/internal/runner"
 )
 
 // ScanOptions mirrors CLI scan options for API requests.

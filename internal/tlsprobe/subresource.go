@@ -7,9 +7,9 @@ import (
 	"net"
 	"time"
 
-	"sslcheck/internal/logx"
-	"sslcheck/internal/model"
-	"sslcheck/internal/netx"
+	"github.com/earentir/sslcheck/internal/logx"
+	"github.com/earentir/sslcheck/internal/model"
+	"github.com/earentir/sslcheck/internal/netx"
 )
 
 // ProbeSubresourceHost dials host:port over TLS. resolver and ipVersion ("", "4", "6") match main scan DNS behavior.

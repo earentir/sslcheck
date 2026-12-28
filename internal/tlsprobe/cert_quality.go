@@ -7,7 +7,7 @@ import (
 	"strings"
 	"time"
 
-	"sslcheck/internal/model"
+	"github.com/earentir/sslcheck/internal/model"
 )
 
 func certQualityFindings(chain []*x509.Certificate, host string, ip string) []model.Finding {

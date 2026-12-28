@@ -3,8 +3,8 @@ package server
 import (
 	"net/http"
 
-	"sslcheck/internal/logx"
-	"sslcheck/internal/report"
+	"github.com/earentir/sslcheck/internal/logx"
+	"github.com/earentir/sslcheck/internal/report"
 )
 
 // HandleChecksList returns all supported finding/check codes.

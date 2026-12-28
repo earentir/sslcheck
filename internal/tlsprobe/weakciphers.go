@@ -7,7 +7,7 @@ import (
 	"net"
 	"time"
 
-	"sslcheck/internal/model"
+	"github.com/earentir/sslcheck/internal/model"
 )
 
 var weakCipherTests = []struct {

@@ -3,8 +3,8 @@ package policy
 import (
 	"fmt"
 
-	"sslcheck/internal/logx"
-	"sslcheck/internal/model"
+	"github.com/earentir/sslcheck/internal/logx"
+	"github.com/earentir/sslcheck/internal/model"
 )
 
 type Profile struct {

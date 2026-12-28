@@ -3,7 +3,7 @@ package httpprobe
 import (
 	"net/http"
 
-	"sslcheck/internal/model"
+	"github.com/earentir/sslcheck/internal/model"
 )
 
 func assessCookies(cookies []*http.Cookie) []model.CookieIssue {

@@ -11,13 +11,13 @@ import (
 
 	"golang.org/x/net/proxy"
 
-	"sslcheck/internal/dnsprobe"
-	"sslcheck/internal/httpprobe"
-	"sslcheck/internal/logx"
-	"sslcheck/internal/model"
-	"sslcheck/internal/policy"
-	"sslcheck/internal/tlsprobe"
-	"sslcheck/internal/util"
+	"github.com/earentir/sslcheck/internal/dnsprobe"
+	"github.com/earentir/sslcheck/internal/httpprobe"
+	"github.com/earentir/sslcheck/internal/logx"
+	"github.com/earentir/sslcheck/internal/model"
+	"github.com/earentir/sslcheck/internal/policy"
+	"github.com/earentir/sslcheck/internal/tlsprobe"
+	"github.com/earentir/sslcheck/internal/util"
 )
 
 // phaseContext gives each scan step its own deadline. Parent is ignored for timing so a slow DNS

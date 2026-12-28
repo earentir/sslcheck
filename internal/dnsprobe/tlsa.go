@@ -8,7 +8,7 @@ import (
 
 	"github.com/miekg/dns"
 
-	"sslcheck/internal/model"
+	"github.com/earentir/sslcheck/internal/model"
 )
 
 const tlsaLookupTimeout = 2 * time.Second

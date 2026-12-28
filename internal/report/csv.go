@@ -5,7 +5,7 @@ import (
 	"io"
 	"strconv"
 
-	"sslcheck/internal/model"
+	"github.com/earentir/sslcheck/internal/model"
 )
 
 // CSV writes findings from the reports as CSV to w. One row per finding; multiple

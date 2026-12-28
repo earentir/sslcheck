@@ -1,7 +1,7 @@
 package policy
 
 import (
-	"sslcheck/internal/model"
+	"github.com/earentir/sslcheck/internal/model"
 	"testing"
 )
 

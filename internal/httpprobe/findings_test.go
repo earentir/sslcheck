@@ -4,7 +4,7 @@ import (
 	"net/url"
 	"testing"
 
-	"sslcheck/internal/model"
+	"github.com/earentir/sslcheck/internal/model"
 )
 
 func TestRedirectFindings(t *testing.T) {
