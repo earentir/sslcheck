@@ -18,7 +18,7 @@ import (
 )
 
 // appVersion is the release string (override: -ldflags "-X main.appVersion=1.2.3").
-var appVersion = "0.1.134"
+var appVersion = "0.1.135"
 
 const appRepoURL = "https://github.com/earentir/sslcheck"
 
