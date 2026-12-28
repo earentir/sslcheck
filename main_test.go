@@ -39,8 +39,8 @@ func TestCLI_Version(t *testing.T) {
 	if err := cmd.Run(); err != nil {
 		t.Fatalf("sslcheck --version: %v", err)
 	}
-	if len(stdout.Bytes()) == 0 {
-		t.Error("expected non-empty version output on stdout")
+	if got := stdout.String(); got != appVersion+"\n" {
+		t.Errorf("sslcheck --version = %q, want %q", got, appVersion+"\n")
 	}
 }
 

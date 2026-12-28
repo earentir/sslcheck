@@ -78,7 +78,7 @@ func init() {
 	fs.BoolVar(&App.IPv6Only, "ipv6", false, "resolve and probe IPv6 only")
 
 	rootCmd.Version = appVersion
-	rootCmd.SetVersionTemplate("sslcheck {{.Version}}\n" + appRepoURL + "\n")
+	rootCmd.SetVersionTemplate("{{.Version}}\n")
 
 	p := rootCmd.PersistentFlags()
 	p.StringVar(&App.LogFile, "log-file", "", "append structured logs to this path (default level info if --log-level omitted)")

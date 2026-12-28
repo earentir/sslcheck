@@ -104,7 +104,7 @@ location / {
 | `--file` | | Read URLs from file (one per line, # comments) |
 | `--ip` | | Only probe the first resolved IP |
 | `--proxy` | | Connect via HTTP CONNECT proxy (host:port or URL) |
-| `--version` | | Print version and project URL (Cobra default; `-v` is `--verbose`) |
+| `--version` | | Print version (`-v` is `--verbose`) |
 
 Colored output is enabled when stdout is a terminal and `NO_COLOR` is not set. Use `--no-color` to force plain output.
 

@@ -45,6 +45,8 @@ Project: https://github.com/earentir/sslcheck`,
 func init() {
 	apiCmd.Version = appVersion
 	webCmd.Version = appVersion
+	apiCmd.SetVersionTemplate("{{.Version}}\n")
+	webCmd.SetVersionTemplate("{{.Version}}\n")
 	const listenUsage = "listen address (e.g. :8080 or 127.0.0.1:9090)"
 	apiCmd.Flags().StringVar(&App.Listen, "listen", ":8080", listenUsage)
 	webCmd.Flags().StringVar(&App.Listen, "listen", ":8080", listenUsage)
