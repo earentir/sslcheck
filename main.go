@@ -13,6 +13,7 @@ import (
 
 	"github.com/earentir/sslcheck/internal/logx"
 	"github.com/earentir/sslcheck/internal/model"
+	"github.com/earentir/sslcheck/internal/netx"
 	"github.com/earentir/sslcheck/internal/report"
 	"github.com/earentir/sslcheck/internal/runner"
 )
@@ -39,6 +40,8 @@ type appOpts struct {
 	IPv4Only, IPv6Only            bool
 	LogFile, LogLevel             string
 	Listen                        string
+	Delay                         time.Duration
+	Slow                          bool
 }
 
 var App appOpts
@@ -76,6 +79,8 @@ func init() {
 	fs.StringVar(&App.DNSServer, "dns-server", "", "use this DNS resolver for lookups (IP, hostname, or host:port; default port 53)")
 	fs.BoolVar(&App.IPv4Only, "ipv4", false, "resolve and probe IPv4 only")
 	fs.BoolVar(&App.IPv6Only, "ipv6", false, "resolve and probe IPv6 only")
+	fs.DurationVar(&App.Delay, "delay", 0, "pause between TCP connects to the same host/domain")
+	fs.BoolVar(&App.Slow, "slow", false, "pace connects to the same host/domain (default 500ms; override with --delay)")
 
 	rootCmd.Version = appVersion
 	rootCmd.SetVersionTemplate("{{.Version}}\n")
@@ -143,6 +148,13 @@ func run(_ *cobra.Command, args []string) error {
 	if App.IPv4Only && App.IPv6Only {
 		return fmt.Errorf("use only one of --ipv4 or --ipv6")
 	}
+	if App.Delay < 0 {
+		return fmt.Errorf("--delay must be >= 0")
+	}
+	dialDelay := App.Delay
+	if App.Slow && dialDelay == 0 {
+		dialDelay = netx.DefaultSlowDelay
+	}
 	ipVer := ""
 	if App.IPv4Only {
 		ipVer = "4"
@@ -154,7 +166,7 @@ func run(_ *cobra.Command, args []string) error {
 	logx.Info("scan run starting", "url_count", len(urls), "profile", App.Profile, "timeout", App.Timeout.String(),
 		"no_http", App.NoHTTP, "no_active_ocsp", App.NoActiveOCSP, "first_ip_only", App.FirstIPOnly,
 		"proxy_set", App.ProxyURL != "", "dns_server_set", App.DNSServer != "", "ip_version", ipVer,
-		"json", App.JSONOut, "csv", App.CSVOut, "quiet", App.Quiet)
+		"json", App.JSONOut, "csv", App.CSVOut, "quiet", App.Quiet, "delay", dialDelay.String(), "slow", App.Slow)
 
 	opts := runner.Options{
 		ProfileName:      App.Profile,
@@ -166,6 +178,7 @@ func run(_ *cobra.Command, args []string) error {
 		IPVersion:        ipVer,
 		ScannerVersion:   appVersion,
 		ScannerSourceURL: appRepoURL,
+		DialDelay:        dialDelay,
 	}
 	ctx := context.Background()
 	var reports []*model.Report

@@ -10,6 +10,7 @@ import (
 
 	"github.com/earentir/sslcheck/internal/logx"
 	"github.com/earentir/sslcheck/internal/model"
+	"github.com/earentir/sslcheck/internal/netx"
 	"github.com/earentir/sslcheck/internal/report"
 	"github.com/earentir/sslcheck/internal/runner"
 )
@@ -25,6 +26,8 @@ type ScanOptions struct {
 	ProxyURL       string `json:"proxy_url"`
 	DNSServer      string `json:"dns_server"`
 	IPVersion      string `json:"ip_version"` // "", "4", or "6"
+	DelayMS        int    `json:"delay_ms"`
+	Slow           bool   `json:"slow"`
 }
 
 func defaultScanOptions() ScanOptions {
@@ -57,7 +60,15 @@ func RunScan(opts ScanOptions) (*model.Report, int, string) {
 		logx.Warn("RunScan rejected: bad ip_version", "ip_version", opts.IPVersion)
 		return nil, http.StatusBadRequest, "ip_version must be 4 or 6"
 	}
+	if opts.DelayMS < 0 {
+		logx.Warn("RunScan rejected: bad delay_ms", "delay_ms", opts.DelayMS)
+		return nil, http.StatusBadRequest, "delay_ms must be >= 0"
+	}
 	perPhase := time.Duration(opts.TimeoutSeconds) * time.Second
+	dialDelay := time.Duration(opts.DelayMS) * time.Millisecond
+	if opts.Slow && dialDelay == 0 {
+		dialDelay = netx.DefaultSlowDelay
+	}
 
 	runOpts := runner.Options{
 		ProfileName:      opts.Profile,
@@ -69,6 +80,7 @@ func RunScan(opts ScanOptions) (*model.Report, int, string) {
 		IPVersion:        opts.IPVersion,
 		ScannerVersion:   scannerVersion,
 		ScannerSourceURL: scannerSource,
+		DialDelay:        dialDelay,
 	}
 	logx.Info("API scan start", "url", opts.URL, "per_phase", perPhase.String())
 	// Same as CLI: no request context and no single scan-wide deadline shared across phases.
@@ -145,7 +157,7 @@ func HandleScanPOST(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, rep)
 }
 
-// HandleScanGET uses query: url, profile, timeout_seconds, no_http, no_active_ocsp, first_ip_only, proxy_url, dns_server, ip_version.
+// HandleScanGET uses query: url, profile, timeout_seconds, no_http, no_active_ocsp, first_ip_only, proxy_url, dns_server, ip_version, delay_ms, slow.
 func HandleScanGET(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodGet {
 		http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
@@ -173,6 +185,12 @@ func HandleScanGET(w http.ResponseWriter, r *http.Request) {
 	if v := strings.TrimSpace(q.Get("ip_version")); v != "" {
 		opts.IPVersion = v
 	}
+	if t := q.Get("delay_ms"); t != "" {
+		var ms int
+		_, _ = fmt.Sscanf(t, "%d", &ms)
+		opts.DelayMS = ms
+	}
+	opts.Slow = q.Get("slow") == "1" || strings.EqualFold(q.Get("slow"), "true")
 
 	rep, status, msg := RunScan(opts)
 	if rep == nil {

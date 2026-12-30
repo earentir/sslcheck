@@ -22,6 +22,7 @@ type Options struct {
 	ProxyURL       string
 	DNSServer      string
 	IPVersion      string
+	DialDelay      time.Duration
 }
 
 // Collect runs DNS/HTTP/TLS probes from the agent and returns capture data.
@@ -34,5 +35,6 @@ func Collect(ctx context.Context, rawURL string, timeout time.Duration, opts Opt
 		ProxyURL:       opts.ProxyURL,
 		DNSServer:      opts.DNSServer,
 		IPVersion:      opts.IPVersion,
+		DialDelay:      opts.DialDelay,
 	})
 }
