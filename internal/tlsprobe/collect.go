@@ -19,7 +19,7 @@ func ProbeEndpointCollect(parent context.Context, host, port, ip string, timeout
 		IP: ip, Network: network, Fast: opts.Fast,
 		ProtocolSupport: make(map[string]bool),
 	}
-	dialer := opts.DialContext
+	dialer := paceDialer(opts.DialContext, timeout, host, opts.HostDelay)
 
 	if opts.Fast {
 		return probeEndpointCollectFast(host, port, ip, network, timeout, dialer, opts)

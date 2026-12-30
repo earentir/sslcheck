@@ -11,6 +11,7 @@ import (
 	"github.com/earentir/sslcheck/internal/httpprobe"
 	"github.com/earentir/sslcheck/internal/logx"
 	"github.com/earentir/sslcheck/internal/model"
+	"github.com/earentir/sslcheck/internal/netx"
 	"github.com/earentir/sslcheck/internal/tlsprobe"
 	"github.com/earentir/sslcheck/internal/util"
 )
@@ -63,18 +64,19 @@ func Collect(parent context.Context, rawURL string, timeout time.Duration, opts 
 	resolver := dnsprobe.ResolverForDNSServer(opts.DNSServer)
 	ipVer := strings.TrimSpace(opts.IPVersion)
 	fastScan := opts.ProfileName == "fast"
+	gate := netx.NewHostDelay(opts.DialDelay)
 
 	if !opts.SkipHTTP {
 		t := time.Now()
 		redCtx, redCancel := phaseContext(parent, timeout)
-		cap.Redirect = httpprobe.ProbeRedirect(redCtx, u, resolver, ipVer)
+		cap.Redirect = httpprobe.ProbeRedirect(redCtx, u, resolver, ipVer, gate)
 		redCancel()
 		recordPhase("HTTP redirect (port 80)", t)
 
 		if !fastScan {
 			t = time.Now()
 			chainCtx, chainCancel := phaseContext(parent, timeout)
-			chain, errStr := httpprobe.ProbeRedirectChain(chainCtx, u, resolver, ipVer)
+			chain, errStr := httpprobe.ProbeRedirectChain(chainCtx, u, resolver, ipVer, gate)
 			chainCancel()
 			recordPhase("HTTP redirect chain", t)
 			cap.RedirectChain = chain
@@ -83,7 +85,7 @@ func Collect(parent context.Context, rawURL string, timeout time.Duration, opts 
 
 		t = time.Now()
 		httpsCtx, httpsCancel := phaseContext(parent, timeout)
-		cap.HTTP = httpprobe.ProbeHTTPS(httpsCtx, u, timeout, resolver, ipVer, fastScan)
+		cap.HTTP = httpprobe.ProbeHTTPS(httpsCtx, u, timeout, resolver, ipVer, fastScan, gate)
 		httpsCancel()
 		recordPhase("HTTPS GET", t)
 	}
@@ -95,7 +97,8 @@ func Collect(parent context.Context, rawURL string, timeout time.Duration, opts 
 	tlsOpts := tlsprobe.Options{
 		SkipActiveOCSP: opts.SkipActiveOCSP,
 		Fast:           fastScan,
-		FetchHTTP:      httpprobe.FetchHTTPClient(timeout, resolver, ipVer),
+		FetchHTTP:      httpprobe.FetchHTTPClient(timeout, resolver, ipVer, gate),
+		HostDelay:      gate,
 	}
 	if opts.ProxyURL != "" {
 		dialer, err := proxyDialer(opts.ProxyURL)

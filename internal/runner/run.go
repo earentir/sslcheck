@@ -15,6 +15,7 @@ import (
 	"github.com/earentir/sslcheck/internal/httpprobe"
 	"github.com/earentir/sslcheck/internal/logx"
 	"github.com/earentir/sslcheck/internal/model"
+	"github.com/earentir/sslcheck/internal/netx"
 	"github.com/earentir/sslcheck/internal/policy"
 	"github.com/earentir/sslcheck/internal/tlsprobe"
 	"github.com/earentir/sslcheck/internal/util"
@@ -39,6 +40,8 @@ type Options struct {
 	IPVersion string
 	ScannerVersion   string // e.g. appVersion from main (JSON report + API)
 	ScannerSourceURL string // project URL
+	// DialDelay is the pause between TCP connects to the same host/domain. Zero disables pacing.
+	DialDelay time.Duration
 }
 
 func Run(parent context.Context, rawURL string, timeout time.Duration, opts Options) (*model.Report, error) {
@@ -89,12 +92,13 @@ func Run(parent context.Context, rawURL string, timeout time.Duration, opts Opti
 	resolver := dnsprobe.ResolverForDNSServer(opts.DNSServer)
 	ipVer := strings.TrimSpace(opts.IPVersion)
 	fastScan := opts.ProfileName == "fast"
+	gate := netx.NewHostDelay(opts.DialDelay)
 
 	if !opts.SkipHTTP {
 		logx.Debug("HTTP probes starting", "host", host)
 		t := time.Now()
 		redCtx, redCancel := phaseContext(parent, timeout)
-		report.Redirect = httpprobe.ProbeRedirect(redCtx, u, resolver, ipVer)
+		report.Redirect = httpprobe.ProbeRedirect(redCtx, u, resolver, ipVer, gate)
 		redCancel()
 		recordPhase("HTTP redirect (port 80)", t)
 		report.Findings = append(report.Findings, httpprobe.RedirectFindings(report.Redirect)...)
@@ -102,7 +106,7 @@ func Run(parent context.Context, rawURL string, timeout time.Duration, opts Opti
 		if !fastScan {
 			t = time.Now()
 			chainCtx, chainCancel := phaseContext(parent, timeout)
-			chain, errStr := httpprobe.ProbeRedirectChain(chainCtx, u, resolver, ipVer)
+			chain, errStr := httpprobe.ProbeRedirectChain(chainCtx, u, resolver, ipVer, gate)
 			chainCancel()
 			recordPhase("HTTP redirect chain", t)
 			report.RedirectChain = chain
@@ -111,7 +115,7 @@ func Run(parent context.Context, rawURL string, timeout time.Duration, opts Opti
 
 		t = time.Now()
 		httpsCtx, httpsCancel := phaseContext(parent, timeout)
-		report.HTTP = httpprobe.ProbeHTTPS(httpsCtx, u, timeout, resolver, ipVer, fastScan)
+		report.HTTP = httpprobe.ProbeHTTPS(httpsCtx, u, timeout, resolver, ipVer, fastScan, gate)
 		httpsCancel()
 		recordPhase("HTTPS GET", t)
 		report.Findings = append(report.Findings, httpprobe.HTTPSFindings(report.HTTP)...)
@@ -128,7 +132,8 @@ func Run(parent context.Context, rawURL string, timeout time.Duration, opts Opti
 	tlsOpts := tlsprobe.Options{
 		SkipActiveOCSP: opts.SkipActiveOCSP,
 		Fast:           fastScan,
-		FetchHTTP:      httpprobe.FetchHTTPClient(timeout, resolver, ipVer),
+		FetchHTTP:      httpprobe.FetchHTTPClient(timeout, resolver, ipVer, gate),
+		HostDelay:      gate,
 	}
 	if opts.ProxyURL != "" {
 		logx.Debug("configuring proxy dialer", "proxy", opts.ProxyURL)

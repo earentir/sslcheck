@@ -13,7 +13,7 @@ import (
 )
 
 // ProbeSubresourceHost dials host:port over TLS. resolver and ipVersion ("", "4", "6") match main scan DNS behavior.
-func ProbeSubresourceHost(ctx context.Context, host, port string, timeout time.Duration, resolver *net.Resolver, ipVersion string) model.SubresourceHostResult {
+func ProbeSubresourceHost(ctx context.Context, host, port string, timeout time.Duration, resolver *net.Resolver, ipVersion string, gate *netx.HostDelay) model.SubresourceHostResult {
 	out := model.SubresourceHostResult{Host: host}
 	logx.Debug("ProbeSubresourceHost", "host", host)
 	r := resolver
@@ -41,7 +41,7 @@ func ProbeSubresourceHost(ctx context.Context, host, port string, timeout time.D
 	}
 	out.IPs = ips
 
-	dialCtx := netx.HTTPDialContext(resolver, ipVersion, timeout)
+	dialCtx := netx.DelayDialContext(netx.HTTPDialContext(resolver, ipVersion, timeout), gate, host)
 	rawConn, err := dialCtx(ctx, "tcp", net.JoinHostPort(host, port))
 	if err != nil {
 		out.Error = err.Error()

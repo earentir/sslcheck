@@ -19,6 +19,7 @@ import (
 
 	"github.com/earentir/sslcheck/internal/logx"
 	"github.com/earentir/sslcheck/internal/model"
+	"github.com/earentir/sslcheck/internal/netx"
 	"github.com/earentir/sslcheck/internal/util"
 )
 
@@ -34,6 +35,8 @@ type Options struct {
 	DialContext ContextDialer // optional; when set, used for all TCP dials (e.g. via proxy)
 	// FetchHTTP is used for AIA and active OCSP HTTP requests; should use the same DNS policy as the scan.
 	FetchHTTP *http.Client
+	// HostDelay paces TCP connects to the same scan host/domain.
+	HostDelay *netx.HostDelay
 }
 
 func ProbeEndpoint(parent context.Context, host, port, ip string, timeout time.Duration, opts Options) model.EndpointResult {
@@ -43,7 +46,7 @@ func ProbeEndpoint(parent context.Context, host, port, ip string, timeout time.D
 		WeakCipherSupport: []string{},
 	}
 
-	dialer := opts.DialContext
+	dialer := paceDialer(opts.DialContext, timeout, host, opts.HostDelay)
 	if opts.Fast {
 		return probeEndpointFast(host, port, ip, network, timeout, dialer, opts)
 	}

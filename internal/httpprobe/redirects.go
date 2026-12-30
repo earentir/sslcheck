@@ -15,7 +15,7 @@ import (
 )
 
 // ProbeRedirectChain follows HTTP redirects on port 80. Resolver and ipVersion ("", "4", "6") control hostname resolution.
-func ProbeRedirectChain(ctx context.Context, httpsURL *url.URL, resolver *net.Resolver, ipVersion string) ([]string, string) {
+func ProbeRedirectChain(ctx context.Context, httpsURL *url.URL, resolver *net.Resolver, ipVersion string, gate *netx.HostDelay) ([]string, string) {
 	httpURL := *httpsURL
 	httpURL.Scheme = "http"
 	if httpURL.Port() == "443" {
@@ -25,7 +25,7 @@ func ProbeRedirectChain(ctx context.Context, httpsURL *url.URL, resolver *net.Re
 	logx.Debug("ProbeRedirectChain start", "from", httpURL.String())
 	tr := &http.Transport{
 		Proxy:           http.ProxyFromEnvironment,
-		DialContext:     netx.HTTPDialContext(resolver, ipVersion, netx.TCPDialTimeout(10*time.Second)),
+		DialContext:     netx.DelayDialContext(netx.HTTPDialContext(resolver, ipVersion, netx.TCPDialTimeout(10*time.Second)), gate, ""),
 		ForceAttemptHTTP2: false,
 	}
 	client := &http.Client{

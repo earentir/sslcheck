@@ -20,10 +20,10 @@ import (
 
 func httpRedirectDialTimeout() time.Duration { return 10 * time.Second }
 
-func newHTTPClientPlain(resolver *net.Resolver, ipVersion string, timeout time.Duration) *http.Client {
+func newHTTPClientPlain(resolver *net.Resolver, ipVersion string, timeout time.Duration, gate *netx.HostDelay) *http.Client {
 	tr := &http.Transport{
 		Proxy:           http.ProxyFromEnvironment,
-		DialContext:     netx.HTTPDialContext(resolver, ipVersion, minDialTimeout(timeout)),
+		DialContext:     netx.DelayDialContext(netx.HTTPDialContext(resolver, ipVersion, minDialTimeout(timeout)), gate, ""),
 		ForceAttemptHTTP2: false,
 	}
 	return &http.Client{
@@ -33,7 +33,7 @@ func newHTTPClientPlain(resolver *net.Resolver, ipVersion string, timeout time.D
 	}
 }
 
-func newHTTPClientTLS(serverName string, resolver *net.Resolver, ipVersion string, timeout time.Duration) *http.Client {
+func newHTTPClientTLS(serverName string, resolver *net.Resolver, ipVersion string, timeout time.Duration, gate *netx.HostDelay) *http.Client {
 	tr := &http.Transport{
 		Proxy: http.ProxyFromEnvironment,
 		TLSClientConfig: &tls.Config{
@@ -42,7 +42,7 @@ func newHTTPClientTLS(serverName string, resolver *net.Resolver, ipVersion strin
 			MaxVersion: tls.VersionTLS13,
 			NextProtos: []string{"h2", "http/1.1"},
 		},
-		DialContext:       netx.HTTPDialContext(resolver, ipVersion, minDialTimeout(timeout)),
+		DialContext:       netx.DelayDialContext(netx.HTTPDialContext(resolver, ipVersion, minDialTimeout(timeout)), gate, serverName),
 		ForceAttemptHTTP2: true,
 	}
 	return &http.Client{Timeout: timeout, Transport: tr}
@@ -53,18 +53,18 @@ func minDialTimeout(clientTimeout time.Duration) time.Duration {
 }
 
 // FetchHTTPClient builds an HTTP client for outbound HTTPS (AIA, OCSP) using the same DNS resolver and IP family as scan probes.
-func FetchHTTPClient(timeout time.Duration, resolver *net.Resolver, ipVersion string) *http.Client {
+func FetchHTTPClient(timeout time.Duration, resolver *net.Resolver, ipVersion string, gate *netx.HostDelay) *http.Client {
 	tr := &http.Transport{
 		Proxy:           http.ProxyFromEnvironment,
 		TLSClientConfig: &tls.Config{MinVersion: tls.VersionTLS12},
-		DialContext:     netx.HTTPDialContext(resolver, ipVersion, minDialTimeout(timeout)),
+		DialContext:     netx.DelayDialContext(netx.HTTPDialContext(resolver, ipVersion, minDialTimeout(timeout)), gate, ""),
 		ForceAttemptHTTP2: true,
 	}
 	return &http.Client{Timeout: timeout, Transport: tr}
 }
 
 // ProbeRedirect follows HTTP on port 80. Resolver and ipVersion ("", "4", "6") control how hostnames are resolved.
-func ProbeRedirect(ctx context.Context, httpsURL *url.URL, resolver *net.Resolver, ipVersion string) model.HTTPRedirectResult {
+func ProbeRedirect(ctx context.Context, httpsURL *url.URL, resolver *net.Resolver, ipVersion string, gate *netx.HostDelay) model.HTTPRedirectResult {
 	httpURL := *httpsURL
 	httpURL.Scheme = "http"
 	if httpURL.Port() == "443" {
@@ -73,7 +73,7 @@ func ProbeRedirect(ctx context.Context, httpsURL *url.URL, resolver *net.Resolve
 
 	result := model.HTTPRedirectResult{HTTPURL: httpURL.String()}
 	logx.Debug("ProbeRedirect", "http_url", httpURL.String())
-	client := newHTTPClientPlain(resolver, ipVersion, httpRedirectDialTimeout())
+	client := newHTTPClientPlain(resolver, ipVersion, httpRedirectDialTimeout(), gate)
 
 	req, err := http.NewRequestWithContext(ctx, http.MethodGet, httpURL.String(), nil)
 	if err != nil {
@@ -100,10 +100,10 @@ func ProbeRedirect(ctx context.Context, httpsURL *url.URL, resolver *net.Resolve
 }
 
 // ProbeHTTPS performs a GET on the HTTPS URL. Resolver and ipVersion ("", "4", "6") control how hostnames are resolved.
-func ProbeHTTPS(ctx context.Context, u *url.URL, timeout time.Duration, resolver *net.Resolver, ipVersion string, fast bool) model.HTTPResult {
+func ProbeHTTPS(ctx context.Context, u *url.URL, timeout time.Duration, resolver *net.Resolver, ipVersion string, fast bool, gate *netx.HostDelay) model.HTTPResult {
 	result := model.HTTPResult{}
 	logx.Debug("ProbeHTTPS GET", "url", u.String(), "timeout", timeout.String())
-	client := newHTTPClientTLS(u.Hostname(), resolver, ipVersion, timeout)
+	client := newHTTPClientTLS(u.Hostname(), resolver, ipVersion, timeout, gate)
 
 	req, err := http.NewRequestWithContext(ctx, http.MethodGet, u.String(), nil)
 	if err != nil {
@@ -139,7 +139,7 @@ func ProbeHTTPS(ctx context.Context, u *url.URL, timeout time.Duration, resolver
 	if !fast {
 		logx.Debug("subresource TLS probes", "count", len(active))
 		for _, host := range active {
-			sr := tlsprobe.ProbeSubresourceHost(ctx, host, "443", timeout, resolver, ipVersion)
+			sr := tlsprobe.ProbeSubresourceHost(ctx, host, "443", timeout, resolver, ipVersion, gate)
 			result.SubresourceHosts = append(result.SubresourceHosts, sr)
 		}
 		sort.Slice(result.SubresourceHosts, func(i, j int) bool { return result.SubresourceHosts[i].Host < result.SubresourceHosts[j].Host })
